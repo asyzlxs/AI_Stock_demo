@@ -1,0 +1,26 @@
+ [build-system]
+ requires = ["setuptools>=68", "wheel"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+ name = "stock-sina-scorer"
+ version = "0.1.0"
+ description = "基于新浪数据源的沪深A股日线抓取、指标打分与回测工程"
+ readme = "README.md"
+ requires-python = ">=3.10"
+ dependencies = [
+   "aiohttp>=3.9",
+   "pandas>=2.0",
+   "numpy>=1.24",
+   "pyarrow>=15.0",
+   "tqdm>=4.66",
+ ]
+ 
+ [project.scripts]
+ stock-sina = "stock_sina_scorer.cli:main"
+ 
+ [tool.setuptools]
+ package-dir = {"" = "src"}
+ 
+ [tool.setuptools.packages.find]
+ where = ["src"]
